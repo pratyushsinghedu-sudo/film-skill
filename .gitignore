@@ -1,0 +1,24 @@
+# Film, sound and pictures never belong in this repository: they could show people who did not agree
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.mts
+*.mxf
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.png
+*.jpg
+*.jpeg
+
+# Leftovers
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
