@@ -1,23 +1,23 @@
 ---
-name: FootageFilm
-version: 1.1.0
-description: "Turns the person's own camera footage into a finished short film (teaser, promo, highlight, aftermovie) in nine stages, with their explicit approval at every gate. Carries the way of working, the checks and the lessons, never a style: the look, sound and theme are the person's choice for every film. USE WHEN make a film from my footage, teaser or promo from my clips, event highlight, aftermovie, storyboard my footage, first cut, change the cut, review the cut, render the finals, editing pack. NOT FOR talking-head edits (edit-video), a quick cut without stages (video-use), films without camera footage (HyperFrames, StoryFilm)."
+name: FilmSkill
+version: 2.0.0
+description: "Turns any footage the person brings (camera, phone, drone, screen recordings, stock, animated or AI-generated clips) into a finished short film (teaser, promo, highlight, aftermovie) in nine stages, with their explicit approval at every gate. Carries the way of working, the checks and the lessons, never a style: the look, sound and theme are the person's choice for every film. USE WHEN make a film from my footage, teaser or promo from my clips, event highlight, aftermovie, storyboard my footage, first cut, change the cut, review the cut, render the finals, editing pack. NOT FOR talking-head edits (edit-video), a quick cut without stages (video-use), films made with no clips at all (HyperFrames, StoryFilm)."
 metadata:
-  short-description: "Turns your own camera footage into a finished short film, with your approval at every stage and a style that you choose."
+  short-description: "Turns any footage you have into a finished short film, with your approval at every stage and a style that you choose."
 evals:
   deterministic:
-    - command: "bun test ./skills/FootageFilm"
+    - command: "bun test ./skills/FilmSkill"
       falsifier: "run from ~/.claude: a test fails when a check no longer catches the fault it exists for (a lost picture, a hole in the plan, too many flashes, a changed original, a colour shift), or when one of the common style words stands in the skill"
   manual:
     reason: "whether the film is good, and whether its style is really the person's, only the person can judge"
     falsifier: "the person rejects the cut, or finds a theme, motif or look in it that they did not choose"
 ---
 
-# FootageFilm
+# FilmSkill
 
 **Contents:** Ideal State · Intent Routing · Stages and gates · Other skills · Data & Config · Gotchas · Examples
 
-The person's own footage goes in; a finished film that they approved at every stage comes out. This skill holds the way of working: what exists at every gate, how a film is built so that one change redoes only what it touched, how it is checked, and which faults have happened before.
+The person's footage goes in, whatever it was made with: camera, phone, drone, screen recording, stock library, animation or an AI tool, also mixed; a finished film that they approved at every stage comes out. This skill holds the way of working: what exists at every gate, how a film is built so that one change redoes only what it touched, how it is checked, and which faults have happened before.
 
 **It holds no style.** Theme, look, colours, lettering, graphics, music, sound and pace are the person's decision, made fresh for every film and written into that film's style brief (a short form for the look and sound they want). An earlier film is never a template, unless the person names it.
 
@@ -77,7 +77,7 @@ The person's own footage goes in; a finished film that they approved at every st
 
 ## Data & Config
 
-Nothing has to be configured. First use on a computer: [Setup.md](Setup.md). Technical habits (frame rate, sizes, editing program, the limits of the computer) are read from `~/.claude/LIFEOS/USER/CUSTOMIZATIONS/SKILLS/FootageFilm/PREFERENCES.md` when it exists. A look, theme, lettering or music found there is ignored: that is asked for every film. A film's own data stays in the film's folder, never in this skill.
+Nothing has to be configured. First use on a computer: [Setup.md](Setup.md). Technical habits (frame rate, sizes, editing program, the limits of the computer) are read from `~/.claude/LIFEOS/USER/CUSTOMIZATIONS/SKILLS/FilmSkill/PREFERENCES.md` when it exists. A look, theme, lettering or music found there is ignored: that is asked for every film. A film's own data stays in the film's folder, never in this skill.
 
 ## Gotchas
 

@@ -321,7 +321,7 @@ async function sheet(file: string, o: { every: number; cols: number; rows: numbe
   const out = readdirSync(o.dir).filter((q) => q.startsWith(head) && fresh(join(o.dir, q))).sort().map((q) => join(o.dir, q)); if (!out.length) throw new Error("no sheet came out"); return out;
 }
 /** The folders of a film. Makes what is missing, touches nothing that is there, and says what lies in the folders the person fills. */
-const FILL: [string, string, boolean][] = [["raw footage", "the camera clips", true], ["references", "films or pictures they like", false], ["logos", "logos, as original files", false], ["music", "songs they may use", false], ["voice", "voice recordings", false]];
+const FILL: [string, string, boolean][] = [["raw footage", "the clips, from any source", true], ["references", "films or pictures they like", false], ["logos", "logos, as original files", false], ["music", "songs they may use", false], ["voice", "voice recordings", false]];
 function folders(film: string) {
   if (existsSync(film) && !statSync(film).isDirectory()) throw new Stop(`${film} is a file, not a folder`);
   const all = [...FILL.map(([n]) => n), "working", "final export"], made = all.filter((n) => !existsSync(join(film, n))); for (const n of made) mkdirSync(join(film, n), { recursive: true });

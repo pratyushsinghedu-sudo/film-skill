@@ -8,6 +8,9 @@ Faults that really happened while films were made this way, and what holds since
 - **Look at the pictures around every in and out point.** What can spoil a shot sits within a few pictures: a jolt, a hand that opens, somebody walking in, a glance into the camera that nobody wanted. Write the limit down beside the shot, so that a later version with another length does not run into it.
 - **Say where the picture stands still.** Stretches without movement were the first complaint about a first cut. `FILM check` lists them. Each one was either approved in the storyboard or is named in the report.
 - **Tall and wide clips in one film** can be cropped, framed, put side by side, or become one version per shape. The person chooses, on their own clips.
+- **Screen recordings often change their frame rate** while they run; `FILM catalog` says so. Turn them into a steady rate first (`ffmpeg -i in.mp4 -vf fps=30 …`, with the film's rate), or movement jumps. Small text has to be readable at the size the film is shown.
+- **AI-made clips are checked picture by picture** for hands, faces, lettering and things that change between pictures. Some platforms ask that realistic ones are labelled: the final checklist says so.
+- **Mixed sources rarely match.** Size, sharpness, colour and noise differ between a camera, a screen and a stock library. Put them side by side in the test of stage 5.
 - **Generated in-between pictures wobble.** They move in blocks. Steady them on something fixed in the background, never on leaves, water or a crowd.
 - **The poorest clip decides the look.** A look that was tuned on the best camera fell apart on phone clips and in dark rooms. It belongs in the test of stage 5.
 

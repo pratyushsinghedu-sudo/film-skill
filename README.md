@@ -1,6 +1,8 @@
-# FootageFilm
+# Film Skill
 
-A skill for [Claude Code](https://claude.com/claude-code) that turns **your own camera footage** into a finished short film: a teaser, a promo, a highlight, an aftermovie.
+A skill for [Claude Code](https://claude.com/claude-code) that turns **any footage you have** into a finished short film: a teaser, a promo, a highlight, an aftermovie.
+
+Clips can come from a camera, a phone, a drone, a screen recording, a stock library, an animation program or an AI tool, and you can mix them. You need at least some clips: the skill does not generate them.
 
 It is a way of working, **not a style**. You choose the look, the theme, the lettering and the music, fresh for every film. The skill brings the stages, the checks and the lessons learned.
 
@@ -14,7 +16,7 @@ The work stops after every stage and waits for your yes. The storyboard, the cut
 | 2 Concepts | two or three ideas that really differ, one recommended |
 | 3 **Storyboard** | every shot from the first to the last picture |
 | 4 Footage map | the exact pictures for every shot, with backups |
-| 5 Look and sound test | a few seconds of your own footage in the look you chose |
+| 5 Look and sound test | a few seconds of your footage in the look you chose |
 | 6 Edit plan | all timing in one file |
 | 7 **Review cut** | a complete film to watch, again after every round of changes |
 | 8 **Final permission** | a checklist and one question |
@@ -34,19 +36,19 @@ The work stops after every stage and waits for your yes. The storyboard, the cut
 You need [ffmpeg](https://ffmpeg.org) 5.1 or later, and [Bun](https://bun.sh) or [Node.js](https://nodejs.org) 22.18 or later.
 
 1. Press **Code** on this page and choose **Download ZIP**, or clone the repository with git.
-2. Copy the folder `FootageFilm` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`). To use it in one project only, copy it into that project's `.claude/skills/`.
+2. Copy the folder `FilmSkill` into `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`). To use it in one project only, copy it into that project's `.claude/skills/`.
 3. Check it. With Node.js, write `node` instead of `bun`.
 
    macOS and Linux:
 
    ```bash
-   bun ~/.claude/skills/FootageFilm/Tools/Film.ts doctor
+   bun ~/.claude/skills/FilmSkill/Tools/Film.ts doctor
    ```
 
    Windows PowerShell:
 
    ```powershell
-   bun "$HOME\.claude\skills\FootageFilm\Tools\Film.ts" doctor
+   bun "$HOME\.claude\skills\FilmSkill\Tools\Film.ts" doctor
    ```
 
 Then start a new session in an empty folder, or in the folder with your clips, and say what you want, for example:
@@ -57,7 +59,7 @@ If you have no folders yet, the skill makes them, tells you what goes where, and
 
 | Folder | What you put in |
 |---|---|
-| `raw footage` | your camera clips (the only one that is required) |
+| `raw footage` | your clips, from any source (the only one that is required) |
 | `references` | films or pictures you like |
 | `logos` | logos, as original files |
 | `music` | songs you may use |
@@ -69,7 +71,7 @@ If you already have folders of your own, it uses those.
 
 ## Other skills
 
-FootageFilm runs the production and uses other installed skills for the craft. They are **not included here and not installed with it**. None is required: it uses what it finds, and [OtherSkills.md](FootageFilm/References/OtherSkills.md) says how each job is done without them.
+FilmSkill runs the production and uses other installed skills for the craft. They are **not included here and not installed with it**. None is required: it uses what it finds, and [OtherSkills.md](FilmSkill/References/OtherSkills.md) says how each job is done without them.
 
 ### Recommended for good results
 
@@ -106,13 +108,13 @@ Some skills need extra programs, downloads or an account. Read each project's ow
 | `SuggestSkills`, `CreateSkill`, `Cortex` | Spotting missing skills, keeping lessons for next time | LifeOS |
 | `Broadcast` | Posting the film, only when you ask for it | LifeOS |
 
-LifeOS is an open-source set of skills for Claude Code: [danielmiessler/LifeOS](https://github.com/danielmiessler/LifeOS). FootageFilm also uses a skill called `animate` if you have it.
+LifeOS is an open-source set of skills for Claude Code: [danielmiessler/LifeOS](https://github.com/danielmiessler/LifeOS). FilmSkill also uses a skill called `animate` if you have it.
 
 To see which ones you have, run the tool from the install step with `skills` instead of `doctor`.
 
 ## The tool on its own
 
-`FootageFilm/Tools/Film.ts` also works without an agent. It measures; it decides nothing about looks. From that folder:
+`FilmSkill/Tools/Film.ts` also works without an agent. It measures; it decides nothing about looks. From that folder:
 
 ```bash
 bun Film.ts catalog "my clips"                        # length, size, rate, sound, identical copies, broken files
@@ -121,14 +123,14 @@ bun Film.ts check film.mp4                            # errors, loudness, flashe
 bun Film.ts diff old.mp4 new.mp4                      # which pictures differ, and where the sound does
 ```
 
-All commands and the format of the edit plan: [Film.help.md](FootageFilm/Tools/Film.help.md).
+All commands and the format of the edit plan: [Film.help.md](FilmSkill/Tools/Film.help.md).
 
 ## Tests
 
 The tests need Bun, and take less than a minute:
 
 ```bash
-bun test ./FootageFilm
+bun test ./FilmSkill
 ```
 
 Most of them make a fault on purpose and prove that the matching check finds it. All test pictures and sounds are generated; this repository holds no footage, music, fonts or templates.
@@ -137,4 +139,4 @@ Tried so far only on Windows 11 with ffmpeg 9.0. Not tried yet: macOS and Linux,
 
 ## Licence
 
-[MIT](LICENSE). The films you make with it are yours. Music, voices and the people in your footage need their own permission.
+[MIT](LICENSE). The films you make with it are yours. Music, voices, clips made by others and the people in your footage need their own permission.

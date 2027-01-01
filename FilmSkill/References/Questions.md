@@ -5,9 +5,9 @@ What has to be known before anything is designed. The questions with a star go i
 ## Asked first
 
 - ★ Which folders hold the clips, and the logos, music, voice recordings and references if there are any? Without folders yet, they are made for the person (`Intents/Discover.md` § Output format).
+- ★ Where do the clips come from: filmed, recorded from a screen, stock, animated, made by an AI tool? For clips they did not make themselves, may they be used for this film?
 - ★ What is the film for, and what should a viewer do, know or feel afterwards?
-- ★ Where will it be shown: on phones, a big screen, a website? Wide or tall, with sound or without?
-- ★ How long may it be, and by when is it needed?
+- ★ Where will it be shown: on phones, a big screen, a website? Wide or tall, with sound or without, how long, and by when?
 - ★ Who can be recognised in the clips, and have they agreed to be shown in public? Are there children, and have their parents agreed?
 - ★ What has to be in it, and what must not be seen or must stay secret: dates, places, prices, names, results, a surprise?
 - ★ Does the person have their own idea of how it should look and sound, or do they want to choose between proposals?

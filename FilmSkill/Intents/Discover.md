@@ -9,6 +9,7 @@ Stage 1: the agreed brief for one film, with the style in the person's own words
 - The person knows where their files go. Someone who has no folders yet was given them, was told what belongs in each, and said that the files are in before the work went on.
 - The checksums of everything they handed over were saved before any other work touched the folders.
 - The catalogue lists every clip with length, size, frame rate and sound, and names identical copies, broken files, HDR clips and mixed shapes. Its remarks on content come from pictures that were looked at, never from file names.
+- Every clip has its source in the catalogue notes: filmed, screen, stock, animated, AI-made. For clips made by others, the licence or the owner's yes is noted.
 - Consent, licences and secrets are written down: who agreed to appear, who licenses the music and the voice, what must not be shown, and what may leave the computer.
 - The report names the tools and skills that were tried and work, and those that are missing.
 - The person confirmed the brief.
@@ -38,6 +39,8 @@ Stage 1: the agreed brief for one film, with the style in the person's own words
 
 - **Looking at pictures.** To judge the clips, the agent looks at still pictures from them, and these go to the AI service that runs the agent. The person is told so in the first message and agrees before any picture is looked at. Clips they call private are only measured, never looked at.
 - **Everything else stays on the computer.** Any upload, online service or public link needs its own yes that names it. So does a download, a paid service or a credit, with name, source, size and price.
+- **Clips made by others.** A stock, downloaded or AI-made clip without a known right to use it counts as not there until the person settles it. The work goes on with the others.
+- **Screen recordings** are looked through for names, messages, addresses, passwords and notifications. What should not be seen is covered or left out, and the person is told.
 - **Children.** Until a parent's yes is in the notes, a clip that shows a child counts as not there, and the work goes on with the others. When a child is noticed later, the shot gets its backup and the person is told.
 
 ## Tool contract
