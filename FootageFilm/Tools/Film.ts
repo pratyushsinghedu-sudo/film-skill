@@ -320,6 +320,13 @@ async function sheet(file: string, o: { every: number; cols: number; rows: numbe
   const head = `${name}${o.from ? ` from ${o.from}s` : ""} every ${o.every} - `; await must("ffmpeg", ["-nostdin", "-v", "error", "-y", ...(o.from ? ["-ss", String(o.from)] : []), "-i", file, ...(o.until !== undefined ? ["-t", String(o.until - o.from)] : []), "-map", "0:v:0", "-vf", `select='not(mod(n\\,${o.every}))',scale=${o.width}:-2:flags=area${timeLabel(o.from)},tile=${o.cols}x${o.rows}`, "-fps_mode", "passthrough", `${join(o.dir, head).replace(/%/g, "%%")}%03d.png`]);
   const out = readdirSync(o.dir).filter((q) => q.startsWith(head) && fresh(join(o.dir, q))).sort().map((q) => join(o.dir, q)); if (!out.length) throw new Error("no sheet came out"); return out;
 }
+/** The folders of a film. Makes what is missing, touches nothing that is there, and says what lies in the folders the person fills. */
+const FILL: [string, string, boolean][] = [["raw footage", "the camera clips", true], ["references", "films or pictures they like", false], ["logos", "logos, as original files", false], ["music", "songs they may use", false], ["voice", "voice recordings", false]];
+function folders(film: string) {
+  if (existsSync(film) && !statSync(film).isDirectory()) throw new Stop(`${film} is a file, not a folder`);
+  const all = [...FILL.map(([n]) => n), "working", "final export"], made = all.filter((n) => !existsSync(join(film, n))); for (const n of made) mkdirSync(join(film, n), { recursive: true });
+  return { made, fill: FILL.map(([name, what, required]) => ({ name, what, required, files: files(join(film, name)).filter((f) => !required || MEDIA.has(extname(f).toLowerCase())).length })), others: readdirSync(film).filter((n) => !all.includes(n) && !n.startsWith(".") && n !== "desktop.ini") };
+}
 async function catalog(dir: string) {
   const every = files(dir), all = every.filter((f) => MEDIA.has(extname(f).toLowerCase())), others = every.filter((f) => !all.includes(f)).map((f) => slash(relative(dir, f))), sizes = new Map<number, string[]>(), twin = new Map<string, string>(); for (const f of all) { const n = statSync(f).size; sizes.set(n, [...(sizes.get(n) ?? []), f]); }
   for (const g of sizes.values()) if (g.length > 1) { const h = await pool(g, 3, hash); g.forEach((f, i) => { const j = h.indexOf(h[i]); if (j < i) twin.set(f, g[j]); }); }
@@ -361,6 +368,7 @@ async function doctor() {
 const HELP = `Film.ts <command>
   doctor                                            what is installed
   skills                                            which helpful skills are installed, job by job
+  folders <film folder>                             make the folders of a new film, and say what is in them
   catalog <folder> [--to file.json]                 every clip and sound: length, size, rate, faults, identical copies
   originals save <folder> [<folder> ...] --list file.json    write down a checksum of every file
   originals check --list file.json                  prove that none of them was changed
@@ -372,7 +380,7 @@ const HELP = `Film.ts <command>
   pack <plan.json> --to <new folder> [--film final.mp4]
   stems <finished mix> <track> <track> ...          do the separate tracks add up to the mix
 Add --json for machine output. Exit codes: 0 good, 1 a fault was found, 2 the request was wrong.`;
-const TAKES: Record<string, [number, number, string[]]> = { doctor: [0, 0, []], skills: [0, 0, []], catalog: [1, 1, ["to"]], originals: [1, 99, ["list"]], sheet: [1, 1, ["to", "every", "cols", "rows", "width", "from", "until", "at"]], plan: [1, 1, []], check: [1, 1, ["plan"]], diff: [2, 2, ["plan", "limit"]], export: [1, 1, ["to", "as"]], pack: [1, 1, ["to", "film"]], stems: [3, 99, []] };
+const TAKES: Record<string, [number, number, string[]]> = { doctor: [0, 0, []], skills: [0, 0, []], folders: [1, 1, []], catalog: [1, 1, ["to"]], originals: [1, 99, ["list"]], sheet: [1, 1, ["to", "every", "cols", "rows", "width", "from", "until", "at"]], plan: [1, 1, []], check: [1, 1, ["plan"]], diff: [2, 2, ["plan", "limit"]], export: [1, 1, ["to", "as"]], pack: [1, 1, ["to", "film"]], stems: [3, 99, []] };
 async function main(argv: string[]): Promise<number> {
   if (!argv.length || ["help", "--help", "-h"].includes(argv[0])) { console.log(HELP); return 0; }
   const o: Record<string, string> = {}, a: string[] = [], cmd = argv[0], takes = TAKES[cmd]; if (!takes) throw new Stop(`there is no command "${cmd}"\n\n${HELP}`);
@@ -383,6 +391,7 @@ async function main(argv: string[]): Promise<number> {
   switch (cmd) {
     case "doctor": { const d = await doctor(); say(d, () => d.map((q) => `${q.ok ? "ok     " : q.need ? "MISSING" : "without"}  ${q.name}: ${q.says}`).join("\n")); return d.some((q) => q.need && !q.ok) ? 1 : 0; }
     case "skills": { const s = skills(); say(s, () => s.map((q) => `${q.job}: ${q.installed.length ? `use ${q.installed.join(", ")}` : `none installed. ${q.without}`}`).join("\n")); return 0; }
+    case "folders": { const d = folders(a[0]); say(d, () => [list("made", d.made, "nothing, all of them were there"), ...d.fill.map((q) => `${q.name}: ${q.files ? `${q.files} file${q.files === 1 ? "" : "s"}` : `empty${q.required ? ", REQUIRED" : ", optional"}`}  (${q.what})`), ...(d.others.length ? [`also in the film's folder: ${d.others.join(", ")}`] : [])].join("\n")); return 0; }
     case "catalog": { const c = await catalog(a[0]); if (o.to) save(o.to, c); say(c, () => [...c.clips.map((q) => `${q.file}  ${s2(q.seconds)} s  ${q.width ? `${q.width}x${q.height}  ${q.fps}/s` : "sound"}  ${q.codec}${q.notes.length ? `  [${q.notes.join("; ")}]` : ""}`), `${c.clips.length} files, ${(c.clips.reduce((t, q) => t + q.seconds, 0) / 60).toFixed(1)} minutes, ${c.clips.filter((q) => q.notes.some((m) => m !== "no sound")).length} with a remark`, ...(c.others.length ? [`not looked at, ${c.others.length} other files: ${c.others.slice(0, 8).join(", ")}${c.others.length > 8 ? ", ..." : ""}`] : [])].join("\n")); return 0; }
     case "originals": { const q = await originals(a[0], a.slice(1), opt("list")); say(q, () => (a[0] === "save" ? `${q.listed} originals written down` : `${q.same} of ${q.listed} originals unchanged\n${list("changed", q.changed)}\n${list("missing", q.missing)}\n${list("new", q.added)}`)); return q.changed.length || q.missing.length ? 1 : 0; }
     case "sheet": { const at = o.at?.split(",").map(Number); if (at?.some((q) => !Number.isFinite(q) || q < 0)) throw new Stop("--at takes seconds, for example 1.2,3.4"); const from = n("from", 0), until = o.until === undefined ? undefined : n("until", 0); if (until !== undefined && until <= from) throw new Stop("--until has to be later than --from"); const m = await sheet(a[0], { every: whole("every", 4), cols: whole("cols", 5), rows: whole("rows", 5), width: whole("width", 480), from, until, at, dir: opt("to") }); say(m, () => m.join("\n")); return 0; }

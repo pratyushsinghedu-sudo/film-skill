@@ -4,7 +4,7 @@ What exists after each stage, and what is inside it.
 
 ## Folders
 
-The person's own folder names win. Without any:
+The person's own folder names win. Without any, `FILM folders "<film>"` makes these, and the person puts their files into the first five. The numbered folders follow as the stages need them.
 
 ```
 <film>/

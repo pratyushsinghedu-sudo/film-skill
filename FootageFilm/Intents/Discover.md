@@ -6,6 +6,7 @@ Stage 1: the agreed brief for one film, with the style in the person's own words
 
 - The questions marked with a star in `References/Questions.md` are answered. Every other question is answered, or marked open with the stage at which it will be asked. Nothing in the brief is guessed.
 - Every line of the style brief holds the person's own words, or `propose` where they left it to the agent. No line holds a default.
+- The person knows where their files go. Someone who has no folders yet was given them, was told what belongs in each, and said that the files are in before the work went on.
 - The checksums of everything they handed over were saved before any other work touched the folders.
 - The catalogue lists every clip with length, size, frame rate and sound, and names identical copies, broken files, HDR clips and mixed shapes. Its remarks on content come from pictures that were looked at, never from file names.
 - Consent, licences and secrets are written down: who agreed to appear, who licenses the music and the voice, what must not be shown, and what may leave the computer.
@@ -20,7 +21,9 @@ Stage 1: the agreed brief for one film, with the style in the person's own words
 - Never asks what the folders or an earlier answer already say, and never sends more than eight questions at once.
 - Never sends the style form to someone who has just left the style to the agent. One sentence says that proposals will come.
 - Never looks at a picture from the clips before the person knows where it goes and agreed.
-- Never changes, renames, moves or deletes an original.
+- Never changes, renames, moves or deletes an original. Files that lie in the wrong folder are named, and the person moves them or says that they may stay.
+- Never makes a second set of folders beside the ones a person already has. Theirs are used under their own names.
+- Never goes on with an empty footage folder.
 
 ## Evals
 
@@ -42,6 +45,7 @@ Stage 1: the agreed brief for one film, with the style in the person's own words
 ```bash
 FILM doctor
 FILM skills
+FILM folders "<film>"
 FILM originals save "<footage folder>" "<logo folder>" "<music folder>" --list "<film>/working/originals.json"
 FILM catalog "<footage folder>" --to "<film>/working/catalog.json"
 FILM sheet "<clip>" --to "<film>/working/sheets" --every 25
@@ -51,12 +55,15 @@ FILM sheet "<clip>" --to "<film>/working/sheets" --every 25
 
 | The person says | Command | Effect |
 |---|---|---|
+| "I want to start a new film" | `folders <film>` | makes the folders; run again once the files are in, it shows what is there and what is empty |
 | "what do I have?" | `catalog <folder>` | length, size, rate, sound, copies, broken files |
 | "look through the clips" | `sheet <clip> --every 25` | one picture per second of a clip with 25 pictures per second |
 | "look closely at this moment" | `sheet <clip> --from 12 --until 14 --every 1` | every picture of two seconds |
 | "don't touch my files" | `originals save`, later `originals check` | proof that nothing changed |
 
 ## Output format
+
+**New film without folders:** the film's folder is agreed first, usually the one the session is in. Then the folders are made, and the message lists each one with what goes into it. Only `raw footage` is required; references, logos, music and voice are optional. It asks the person to say when the files are in. After that the folders are looked at again, and what is missing for their wish is named, such as a logo they want to see but did not put in.
 
 The first message says what was understood, asks the starred questions that are still open, says where looked-at pictures go, and offers the short way when it fits. The next one shows the brief, what the footage can and cannot carry, and missing tools or rights, and asks one question: is this right? The documents lie in the film's `working/01_brief/`.
 

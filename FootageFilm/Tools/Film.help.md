@@ -8,6 +8,7 @@ Two measuring tools. They look at footage, plans and finished files; they decide
 |---|---|
 | `doctor` | Tries everything the tool needs, and says what is missing |
 | `skills` | Which helpful skills are installed, job by job (reads `References/OtherSkills.md`) |
+| `folders <film folder>` | Makes the folders of a new film and leaves everything that exists alone. Run again, it says how many files lie in each, and what is still empty |
 | `catalog <folder> [--to catalog.json]` | Every clip and sound: length, size, frame rate, sound, identical copies, HDR, broken files. Ends with the files it did not look at |
 | `originals save <folder> [<folder> …] --list originals.json` | Writes down a checksum of every file, before any work starts |
 | `originals check --list originals.json` | Were the originals changed or removed? Exit code 1 if so. New files are listed too, and are no fault |

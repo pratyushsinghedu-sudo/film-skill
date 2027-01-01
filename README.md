@@ -49,9 +49,23 @@ You need [ffmpeg](https://ffmpeg.org) 5.1 or later, and [Bun](https://bun.sh) or
    bun "$HOME\.claude\skills\FootageFilm\Tools\Film.ts" doctor
    ```
 
-Then start a new session in the folder with your clips and say what you want, for example:
+Then start a new session in an empty folder, or in the folder with your clips, and say what you want, for example:
 
-> Make a short film from the clips in this folder.
+> Make a short film from my clips.
+
+If you have no folders yet, the skill makes them, tells you what goes where, and waits until your files are in:
+
+| Folder | What you put in |
+|---|---|
+| `raw footage` | your camera clips (the only one that is required) |
+| `references` | films or pictures you like |
+| `logos` | logos, as original files |
+| `music` | songs you may use |
+| `voice` | voice recordings |
+| `working` | nothing: the skill keeps its plans and cuts here |
+| `final export` | nothing: your finished films arrive here |
+
+If you already have folders of your own, it uses those.
 
 ## Other skills
 

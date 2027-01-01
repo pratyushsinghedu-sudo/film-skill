@@ -1,6 +1,6 @@
 ---
 name: FootageFilm
-version: 1.0.0
+version: 1.1.0
 description: "Turns the person's own camera footage into a finished short film (teaser, promo, highlight, aftermovie) in nine stages, with their explicit approval at every gate. Carries the way of working, the checks and the lessons, never a style: the look, sound and theme are the person's choice for every film. USE WHEN make a film from my footage, teaser or promo from my clips, event highlight, aftermovie, storyboard my footage, first cut, change the cut, review the cut, render the finals, editing pack. NOT FOR talking-head edits (edit-video), a quick cut without stages (video-use), films without camera footage (HyperFrames, StoryFilm)."
 metadata:
   short-description: "Turns your own camera footage into a finished short film, with your approval at every stage and a style that you choose."
@@ -35,7 +35,7 @@ The person's own footage goes in; a finished film that they approved at every st
 
 | Intent | Trigger | File |
 |--------|---------|------|
-| **Discover** | "make a film from my footage", "here are my clips", any new film | `Intents/Discover.md` |
+| **Discover** | "make a film from my footage", "here are my clips", "set up the folders", any new film | `Intents/Discover.md` |
 | **Design** | "give me concepts", "storyboard", "map the footage", "show me the look", "plan the edit" | `Intents/Design.md` |
 | **Cut** | "make the first cut", "edit it", "let me see the film" | `Intents/Cut.md` |
 | **Revise** | "change this", "can you add", "at second 12", any feedback on a cut or a finished film | `Intents/Revise.md` |

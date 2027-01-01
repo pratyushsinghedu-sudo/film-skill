@@ -4,7 +4,7 @@ What has to be known before anything is designed. The questions with a star go i
 
 ## Asked first
 
-- ★ Which folders hold the clips, and the logos, music, voice recordings and references if there are any?
+- ★ Which folders hold the clips, and the logos, music, voice recordings and references if there are any? Without folders yet, they are made for the person (`Intents/Discover.md` § Output format).
 - ★ What is the film for, and what should a viewer do, know or feel afterwards?
 - ★ Where will it be shown: on phones, a big screen, a website? Wide or tall, with sound or without?
 - ★ How long may it be, and by when is it needed?

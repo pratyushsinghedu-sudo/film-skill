@@ -32,6 +32,12 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
+test("folders: a new film gets all of them, what is there stays, and a second look counts the files", () => {
+  const f = at("new film"); mkdirSync(join(f, "music"), { recursive: true }); writeFileSync(join(f, "music", "mine.mp3"), "keep me"); const first = json("folders", f); expect(first.code).toBe(0);
+  expect(first.data.made).toEqual(["raw footage", "references", "logos", "voice", "working", "final export"]); expect(readdirSync(f)).toHaveLength(7); expect(readFileSync(join(f, "music", "mine.mp3"), "utf8")).toBe("keep me"); expect(film("folders", f).out).toContain("raw footage: empty, REQUIRED");
+  copyFileSync(at("s1.mp4"), join(f, "raw footage", "a.mp4")); writeFileSync(join(f, "raw footage", "notes.txt"), "x"); writeFileSync(join(f, "stray.mov"), "x"); const again = json("folders", f).data; expect(again.made).toEqual([]); expect(again.fill[0].files).toBe(1); expect(again.others).toEqual(["stray.mov"]); expect(film("folders", at("s1.mp4")).code).toBe(2);
+});
+
 describe("the plan", () => {
   test("a good plan passes, also with the mark some Windows editors put in front", () => { const r = json("plan", plan("good.json")); expect(r.code).toBe(0); expect(r.data).toEqual({ faults: [], missing: [], note: "" }); writeFileSync(at("bom.json"), `\ufeff${readFileSync(at("good.json"), "utf8")}`); expect(film("plan", at("bom.json")).code).toBe(0); });
   test("holes, overlaps, a wrong total, twins, two sounds at once and lost marks are found", () => {
